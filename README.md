@@ -89,12 +89,9 @@ CosmeticShop/
   ViewModels/              MVVM ViewModels
   Views/                   окна карточки товара, продажи, истории продаж и отчётов
 CosmeticShop.Tests/        xUnit-тесты критической логики
-legacy/                    предыдущая версия лабораторной работы, сохранена для истории
 ```
 
 ## Документация
 
-- `docs/superpowers/specs/2026-12-09-cosmetic-shop-design.md` — дизайн проекта.
-- `docs/superpowers/plans/2026-12-09-cosmetic-shop-implementation.md` — план реализации.
 - `docs/database-schema.md` — схема базы данных.
 - `docs/architecture.md` — архитектура MVVM и поток данных.
