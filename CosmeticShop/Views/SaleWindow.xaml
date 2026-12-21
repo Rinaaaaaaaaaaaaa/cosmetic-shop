@@ -32,6 +32,13 @@
                 <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
                           AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
                     <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Фото" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding ImagePath}" Height="28" Stretch="Uniform" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn Header="Товар" Binding="{Binding Name}" Width="*" />
                         <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120" />
                         <DataGridTextColumn Header="Бренд" Binding="{Binding Brand}" Width="110" />

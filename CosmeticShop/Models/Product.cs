@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.IO;
 
 namespace CosmeticShop.Models;
 
@@ -32,4 +34,16 @@ public class Product
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 
     public ICollection<SaleItem> SaleItems { get; set; } = new List<SaleItem>();
+
+    [NotMapped]
+    public string ImagePath
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Article))
+                return string.Empty;
+            var path = Path.Combine(AppContext.BaseDirectory, "Images", Article + ".jpg");
+            return File.Exists(path) ? path : string.Empty;
+        }
+    }
 }
