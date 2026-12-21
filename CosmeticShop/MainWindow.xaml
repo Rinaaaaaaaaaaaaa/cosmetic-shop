@@ -48,6 +48,11 @@
             <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
                       AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
                       GridLinesVisibility="Horizontal" RowHeight="64">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <EventSetter Event="MouseDoubleClick" Handler="ProductRow_MouseDoubleClick" />
+                    </Style>
+                </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTemplateColumn Header="Фото" Width="80">
                         <DataGridTemplateColumn.CellTemplate>

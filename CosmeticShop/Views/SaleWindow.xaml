@@ -31,6 +31,11 @@
             <GroupBox Header="Товары в наличии">
                 <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
                           AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <EventSetter Event="MouseDoubleClick" Handler="ProductRow_MouseDoubleClick" />
+                        </Style>
+                    </DataGrid.RowStyle>
                     <DataGrid.Columns>
                         <DataGridTemplateColumn Header="Фото" Width="70">
                             <DataGridTemplateColumn.CellTemplate>

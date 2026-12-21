@@ -27,4 +27,14 @@ public partial class SaleWindow : Window
         };
         Closed += (_, _) => _db.Dispose();
     }
+
+    private void ProductRow_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (sender is System.Windows.Controls.DataGridRow { Item: Models.Product product })
+        {
+            var window = new ProductCardWindow(product) { Owner = this };
+            window.ShowDialog();
+            e.Handled = true;
+        }
+    }
 }
