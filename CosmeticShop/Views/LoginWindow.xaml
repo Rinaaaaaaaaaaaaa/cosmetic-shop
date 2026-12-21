@@ -33,7 +33,7 @@
                     <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
                     <TextBox x:Name="LoginBox" />
                     <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" Margin="0,12,0,6" />
-                    <PasswordBox x:Name="PasswordBox" Padding="10,7" MinHeight="36" />
+                    <PasswordBox x:Name="PasswordBox" />
                     <TextBlock x:Name="LoginError" Foreground="#B3261E" Margin="0,10,0,0"
                                TextWrapping="Wrap" />
                     <Button Content="Войти" Margin="0,14,0,0" Click="Login_Click"
@@ -47,7 +47,7 @@
                     <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" Margin="0,12,0,6" />
                     <TextBox x:Name="RegLoginBox" />
                     <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" Margin="0,12,0,6" />
-                    <PasswordBox x:Name="RegPasswordBox" Padding="10,7" MinHeight="36" />
+                    <PasswordBox x:Name="RegPasswordBox" />
                     <TextBlock x:Name="RegError" Foreground="#B3261E" Margin="0,10,0,0"
                                TextWrapping="Wrap" />
                     <Button Content="Зарегистрироваться" Margin="0,14,0,0"

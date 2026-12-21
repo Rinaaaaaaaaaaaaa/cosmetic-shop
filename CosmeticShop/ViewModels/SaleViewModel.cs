@@ -100,7 +100,8 @@ public partial class SaleViewModel : ObservableObject
 
         if (existing is not null)
         {
-            existing.Quantity = newQuantity;
+            var index = Cart.IndexOf(existing);
+            Cart[index] = new CartLine(SelectedProduct, newQuantity);
         }
         else
         {

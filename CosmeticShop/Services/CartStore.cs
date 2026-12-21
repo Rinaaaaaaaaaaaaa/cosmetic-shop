@@ -13,7 +13,8 @@ public static class CartStore
         var existing = Lines.FirstOrDefault(l => l.Product.Id == product.Id);
         if (existing is not null)
         {
-            existing.Quantity += quantity;
+            var index = Lines.IndexOf(existing);
+            Lines[index] = new CartLine(product, existing.Quantity + quantity);
         }
         else
         {

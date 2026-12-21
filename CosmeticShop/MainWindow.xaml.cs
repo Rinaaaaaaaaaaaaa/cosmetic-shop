@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using CosmeticShop.Data;
 using CosmeticShop.Models;
+using CosmeticShop.Services;
 using CosmeticShop.ViewModels;
 using CosmeticShop.Views;
 
@@ -37,6 +38,9 @@ public partial class MainWindow : Window
             CardsPanel.Visibility = Visibility.Visible;
         }
 
+        CartStore.Lines.CollectionChanged += (_, _) => UpdateCartButton();
+        UpdateCartButton();
+
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
         _viewModel.SaleRequested += OnSaleRequested;
         _viewModel.SalesHistoryRequested += OnSalesHistoryRequested;
@@ -55,6 +59,14 @@ public partial class MainWindow : Window
             }
             e.Handled = true;
         }
+    }
+
+    private void UpdateCartButton()
+    {
+        var count = CartStore.Lines.Sum(l => l.Quantity);
+        SellButton.Content = _user.Role == UserRole.Admin
+            ? (count > 0 ? $"Продажа ({count})" : "Продажа")
+            : (count > 0 ? $"Корзина ({count})" : "Корзина");
     }
 
     private void CardAddToCart_Click(object sender, RoutedEventArgs e)
