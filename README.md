@@ -90,8 +90,3 @@ CosmeticShop/
   Views/                   окна карточки товара, продажи, истории продаж и отчётов
 CosmeticShop.Tests/        xUnit-тесты критической логики
 ```
-
-## Документация
-
-- `docs/database-schema.md` — схема базы данных.
-- `docs/architecture.md` — архитектура MVVM и поток данных.
