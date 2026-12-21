@@ -23,6 +23,8 @@ public partial class App : Application
             return;
         }
 
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         var loginWindow = new Views.LoginWindow();
         if (loginWindow.ShowDialog() != true || loginWindow.AuthenticatedUser is null)
         {
@@ -32,6 +34,7 @@ public partial class App : Application
 
         var mainWindow = new MainWindow(loginWindow.AuthenticatedUser);
         MainWindow = mainWindow;
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWindow.Show();
 
         base.OnStartup(e);
