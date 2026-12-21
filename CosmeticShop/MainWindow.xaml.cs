@@ -10,10 +10,12 @@ public partial class MainWindow : Window
 {
     private readonly ShopDbContext _db;
     private readonly MainViewModel _viewModel;
+    private readonly User _user;
 
     public MainWindow(User user)
     {
         InitializeComponent();
+        _user = user;
         _db = DatabaseInitializer.CreateContext();
         _viewModel = new MainViewModel(_db);
         DataContext = _viewModel;
@@ -30,6 +32,8 @@ public partial class MainWindow : Window
             HistoryButton.Visibility = Visibility.Collapsed;
             ReportsButton.Visibility = Visibility.Collapsed;
             SellButton.Content = "Купить";
+            SellButton.Command = null;
+            SellButton.Click += BuySelected_Click;
         }
 
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
@@ -43,9 +47,26 @@ public partial class MainWindow : Window
     {
         if (sender is System.Windows.Controls.DataGridRow { Item: Product product })
         {
-            var window = new ProductCardWindow(product) { Owner = this };
-            window.ShowDialog();
+            var window = new ProductCardWindow(product, _user.FullName) { Owner = this };
+            if (window.ShowDialog() == true)
+            {
+                _viewModel.RefreshCommand.Execute(null);
+            }
             e.Handled = true;
+        }
+    }
+
+    private void BuySelected_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel.SelectedProduct is null)
+        {
+            _viewModel.StatusMessage = "Выберите товар в списке";
+            return;
+        }
+        var window = new ProductCardWindow(_viewModel.SelectedProduct, _user.FullName) { Owner = this };
+        if (window.ShowDialog() == true)
+        {
+            _viewModel.RefreshCommand.Execute(null);
         }
     }
 

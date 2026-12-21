@@ -68,8 +68,15 @@
             </Border>
 
             <DockPanel Grid.Row="3" Margin="0,14,0,0">
-                <Button Content="Закрыть" HorizontalAlignment="Right" MinWidth="110"
-                        Click="Close_Click" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Кол-во:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="QuantityBox" Text="1" Width="60" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Купить" MinWidth="110" Margin="0,0,10,0" Click="Buy_Click" />
+                    <Button Content="Закрыть" MinWidth="110" Click="Close_Click"
+                            Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
             </DockPanel>
         </Grid>
     </Grid>
