@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <converters:RoleNameConverter x:Key="RoleNameConverter" xmlns:converters="clr-namespace:CosmeticShop.Converters" />
 
         <SolidColorBrush x:Key="WindowBrush" Color="#F6F3EF" />
         <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />

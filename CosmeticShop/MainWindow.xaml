@@ -84,6 +84,7 @@
                 <Button x:Name="SellButton" Content="Продажа" Command="{Binding SellCommand}" Margin="0,0,8,0" />
                 <Button x:Name="HistoryButton" Content="История продаж" Command="{Binding SalesHistoryCommand}" Margin="0,0,8,0" />
                 <Button x:Name="ReportsButton" Content="Отчёты" Command="{Binding ReportsCommand}" Margin="0,0,8,0" />
+                <Button x:Name="UsersButton" Content="Пользователи" Margin="0,0,8,0" Click="Users_Click" />
                 <Button Content="Обновить" Command="{Binding RefreshCommand}" />
             </StackPanel>
         </DockPanel>

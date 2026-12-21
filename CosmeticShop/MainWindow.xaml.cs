@@ -31,6 +31,7 @@ public partial class MainWindow : Window
             ImportButton.Visibility = Visibility.Collapsed;
             HistoryButton.Visibility = Visibility.Collapsed;
             ReportsButton.Visibility = Visibility.Collapsed;
+            UsersButton.Visibility = Visibility.Collapsed;
             SellButton.Content = "Корзина";
         }
 
@@ -75,6 +76,12 @@ public partial class MainWindow : Window
     private void OnSalesHistoryRequested(object? sender, EventArgs e)
     {
         var window = new SalesHistoryWindow();
+        window.ShowDialog();
+    }
+
+    private void Users_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new UsersWindow(_user) { Owner = this };
         window.ShowDialog();
     }
 
