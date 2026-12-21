@@ -76,14 +76,14 @@
         <DockPanel Grid.Row="3" Margin="0,14,0,0">
             <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="#5F4B48" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,0,8,0" />
-                <Button Content="Изменить" Command="{Binding EditProductCommand}" Margin="0,0,8,0" />
-                <Button Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,0,16,0"
+                <Button x:Name="AddButton" Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,0,8,0" />
+                <Button x:Name="EditButton" Content="Изменить" Command="{Binding EditProductCommand}" Margin="0,0,8,0" />
+                <Button x:Name="DeleteButton" Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,0,16,0"
                         Style="{StaticResource DangerButton}" />
-                <Button Content="Импорт CSV" Command="{Binding ImportCsvCommand}" Margin="0,0,8,0" />
-                <Button Content="Продажа" Command="{Binding SellCommand}" Margin="0,0,8,0" />
-                <Button Content="История продаж" Command="{Binding SalesHistoryCommand}" Margin="0,0,8,0" />
-                <Button Content="Отчёты" Command="{Binding ReportsCommand}" Margin="0,0,8,0" />
+                <Button x:Name="ImportButton" Content="Импорт CSV" Command="{Binding ImportCsvCommand}" Margin="0,0,8,0" />
+                <Button x:Name="SellButton" Content="Продажа" Command="{Binding SellCommand}" Margin="0,0,8,0" />
+                <Button x:Name="HistoryButton" Content="История продаж" Command="{Binding SalesHistoryCommand}" Margin="0,0,8,0" />
+                <Button x:Name="ReportsButton" Content="Отчёты" Command="{Binding ReportsCommand}" Margin="0,0,8,0" />
                 <Button Content="Обновить" Command="{Binding RefreshCommand}" />
             </StackPanel>
         </DockPanel>

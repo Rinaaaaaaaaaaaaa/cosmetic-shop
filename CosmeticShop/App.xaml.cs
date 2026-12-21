@@ -23,6 +23,17 @@ public partial class App : Application
             return;
         }
 
+        var loginWindow = new Views.LoginWindow();
+        if (loginWindow.ShowDialog() != true || loginWindow.AuthenticatedUser is null)
+        {
+            Shutdown();
+            return;
+        }
+
+        var mainWindow = new MainWindow(loginWindow.AuthenticatedUser);
+        MainWindow = mainWindow;
+        mainWindow.Show();
+
         base.OnStartup(e);
     }
 }

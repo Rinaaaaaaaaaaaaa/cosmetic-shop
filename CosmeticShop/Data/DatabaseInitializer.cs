@@ -1,5 +1,6 @@
 using System.IO;
 using CosmeticShop.Models;
+using CosmeticShop.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,10 +28,36 @@ public static class DatabaseInitializer
     public static void Initialize(ShopDbContext db)
     {
         db.Database.EnsureCreated();
+        EnsureUsersTable(db);
         if (!db.Products.Any())
         {
             Seed(db);
         }
+        if (!db.Users.Any())
+        {
+            db.Users.Add(new User
+            {
+                Login = "admin",
+                PasswordHash = AuthService.HashPassword("admin"),
+                FullName = "Администратор",
+                Role = UserRole.Admin
+            });
+            db.SaveChanges();
+        }
+    }
+
+    private static void EnsureUsersTable(ShopDbContext db)
+    {
+        db.Database.ExecuteSqlRaw("""
+            CREATE TABLE IF NOT EXISTS "Users" (
+                "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+                "Login" TEXT NOT NULL,
+                "PasswordHash" TEXT NOT NULL,
+                "Role" INTEGER NOT NULL,
+                "FullName" TEXT NOT NULL DEFAULT ''
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_Login" ON "Users" ("Login");
+            """);
     }
 
     private static void Seed(ShopDbContext db)

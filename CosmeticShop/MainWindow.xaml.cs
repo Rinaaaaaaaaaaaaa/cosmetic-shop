@@ -11,12 +11,26 @@ public partial class MainWindow : Window
     private readonly ShopDbContext _db;
     private readonly MainViewModel _viewModel;
 
-    public MainWindow()
+    public MainWindow(User user)
     {
         InitializeComponent();
         _db = DatabaseInitializer.CreateContext();
         _viewModel = new MainViewModel(_db);
         DataContext = _viewModel;
+
+        var roleName = user.Role == UserRole.Admin ? "администратор" : "клиент";
+        Title = $"Магазин косметики — {user.FullName} ({roleName})";
+
+        if (user.Role != UserRole.Admin)
+        {
+            AddButton.Visibility = Visibility.Collapsed;
+            EditButton.Visibility = Visibility.Collapsed;
+            DeleteButton.Visibility = Visibility.Collapsed;
+            ImportButton.Visibility = Visibility.Collapsed;
+            HistoryButton.Visibility = Visibility.Collapsed;
+            ReportsButton.Visibility = Visibility.Collapsed;
+            SellButton.Content = "Купить";
+        }
 
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
         _viewModel.SaleRequested += OnSaleRequested;

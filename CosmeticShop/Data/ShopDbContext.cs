@@ -13,6 +13,7 @@ public class ShopDbContext : DbContext
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Sale> Sales => Set<Sale>();
     public DbSet<SaleItem> SaleItems => Set<SaleItem>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -24,6 +25,13 @@ public class ShopDbContext : DbContext
             entity.HasIndex(e => e.Category);
             entity.HasIndex(e => e.Brand);
             entity.HasIndex(e => e.ExpiryDate);
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Login).IsRequired();
+            entity.HasIndex(e => e.Login).IsUnique();
         });
 
         modelBuilder.Entity<Sale>(entity =>
