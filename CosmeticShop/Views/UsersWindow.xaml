@@ -34,7 +34,7 @@
         </DataGrid>
 
         <DockPanel Grid.Row="2" Margin="0,14,0,0">
-            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#7A6A66" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#9A7280" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Удалить" Style="{StaticResource DangerButton}"
                         Margin="0,0,10,0" Click="Delete_Click" />

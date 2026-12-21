@@ -6,7 +6,7 @@
         mc:Ignorable="d"
         Title="Магазин косметики — вход" Width="400" Height="540"
         ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
-        Background="#F7F4EF">
+        Background="#FCF3F6">
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -16,8 +16,8 @@
 
         <StackPanel Margin="0,6,0,18">
             <TextBlock Text="Магазин косметики" FontSize="24" FontWeight="Bold"
-                       Foreground="#3B2F2F" HorizontalAlignment="Center" />
-            <TextBlock Text="Войдите или зарегистрируйтесь" Foreground="#7A6A66"
+                       Foreground="#4A2633" HorizontalAlignment="Center" />
+            <TextBlock Text="Войдите или зарегистрируйтесь" Foreground="#9A7280"
                        HorizontalAlignment="Center" Margin="0,4,0,0" />
         </StackPanel>
 

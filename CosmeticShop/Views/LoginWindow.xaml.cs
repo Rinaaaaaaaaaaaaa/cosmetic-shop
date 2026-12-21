@@ -12,6 +12,7 @@ public partial class LoginWindow : Window
     public LoginWindow()
     {
         InitializeComponent();
+        Loaded += (_, _) => LoginBox.Focus();
     }
 
     private async void Login_Click(object sender, RoutedEventArgs e)

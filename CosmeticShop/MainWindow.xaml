@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Магазин косметики" Width="1280" Height="720"
-        MinWidth="1280" MinHeight="720" Background="#F7F4EF">
+        MinWidth="1280" MinHeight="720" Background="#FCF3F6">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -16,8 +16,8 @@
 
         <DockPanel Margin="0,0,0,14">
             <StackPanel>
-                <TextBlock Text="Магазин косметики" FontSize="28" FontWeight="Bold" Foreground="#3B2F2F" />
-                <TextBlock Text="Каталог товаров, продажи и контроль сроков годности" Foreground="#7A6A66" />
+                <TextBlock Text="Магазин косметики" FontSize="28" FontWeight="Bold" Foreground="#4A2633" />
+                <TextBlock Text="Каталог товаров, продажи и контроль сроков годности" Foreground="#9A7280" />
             </StackPanel>
         </DockPanel>
 
@@ -44,7 +44,7 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="10">
+        <Border x:Name="TableCard" Grid.Row="2" Background="White" CornerRadius="10" Padding="10">
             <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
                       AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
                       GridLinesVisibility="Horizontal" RowHeight="64">
@@ -73,8 +73,52 @@
             </DataGrid>
         </Border>
 
+        <Border x:Name="CardsPanel" Grid.Row="2" Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ListBox ItemsSource="{Binding Products}" BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <EventSetter Event="MouseDoubleClick" Handler="CardItem_MouseDoubleClick" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="190" Margin="8" Background="White" CornerRadius="12"
+                                    Padding="10" BorderBrush="#EFD3DC" BorderThickness="1">
+                                <StackPanel>
+                                    <Border Background="White" CornerRadius="8" Height="170">
+                                        <Image Source="{Binding ImagePath}" Stretch="Uniform" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap"
+                                               MinHeight="38" Margin="0,8,0,0" Foreground="#4A2633" />
+                                    <DockPanel Margin="0,4,0,0">
+                                        <TextBlock Text="{Binding Price, StringFormat='{}{0:0.##} ₽'}"
+                                                   FontWeight="Bold" FontSize="16" Foreground="#4A2633" />
+                                        <TextBlock HorizontalAlignment="Right" Foreground="#9A7280">
+                                            <Run Text="остаток " /><Run Text="{Binding StockQuantity}" />
+                                        </TextBlock>
+                                    </DockPanel>
+                                    <Button Content="В корзину" Margin="0,10,0,0"
+                                            Click="CardAddToCart_Click" Tag="{Binding}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+        </Border>
+
         <DockPanel Grid.Row="3" Margin="0,14,0,0">
-            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="#5F4B48" />
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="#7A4A5A" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="AddButton" Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,0,8,0" />
                 <Button x:Name="EditButton" Content="Изменить" Command="{Binding EditProductCommand}" Margin="0,0,8,0" />

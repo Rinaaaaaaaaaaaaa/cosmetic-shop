@@ -33,6 +33,8 @@ public partial class MainWindow : Window
             ReportsButton.Visibility = Visibility.Collapsed;
             UsersButton.Visibility = Visibility.Collapsed;
             SellButton.Content = "Корзина";
+            TableCard.Visibility = Visibility.Collapsed;
+            CardsPanel.Visibility = Visibility.Visible;
         }
 
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
@@ -51,6 +53,33 @@ public partial class MainWindow : Window
             {
                 _viewModel.RefreshCommand.Execute(null);
             }
+            e.Handled = true;
+        }
+    }
+
+    private void CardAddToCart_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not Product product)
+        {
+            return;
+        }
+        var inCart = CosmeticShop.Services.CartStore.Lines
+            .FirstOrDefault(l => l.Product.Id == product.Id)?.Quantity ?? 0;
+        if (inCart + 1 > product.StockQuantity)
+        {
+            _viewModel.StatusMessage = $"Недостаточно товара «{product.Name}». Доступно: {product.StockQuantity}";
+            return;
+        }
+        CosmeticShop.Services.CartStore.Add(product, 1);
+        _viewModel.StatusMessage = $"«{product.Name}» добавлен в корзину";
+    }
+
+    private void CardItem_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is Product product)
+        {
+            var window = new ProductCardWindow(product, _user.FullName) { Owner = this };
+            window.ShowDialog();
             e.Handled = true;
         }
     }

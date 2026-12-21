@@ -5,17 +5,17 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <converters:RoleNameConverter x:Key="RoleNameConverter" xmlns:converters="clr-namespace:CosmeticShop.Converters" />
 
-        <SolidColorBrush x:Key="WindowBrush" Color="#F6F3EF" />
+        <SolidColorBrush x:Key="WindowBrush" Color="#FCF3F6" />
         <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#7A4E2D" />
-        <SolidColorBrush x:Key="AccentHoverBrush" Color="#91613A" />
-        <SolidColorBrush x:Key="AccentPressedBrush" Color="#5E3C22" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#D14D72" />
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#BE3E63" />
+        <SolidColorBrush x:Key="AccentPressedBrush" Color="#A83456" />
         <SolidColorBrush x:Key="DangerBrush" Color="#B3261E" />
         <SolidColorBrush x:Key="DangerHoverBrush" Color="#C94032" />
-        <SolidColorBrush x:Key="TextBrush" Color="#3B2F2F" />
-        <SolidColorBrush x:Key="MutedTextBrush" Color="#7A6A66" />
-        <SolidColorBrush x:Key="BorderBrush" Color="#D9CEC7" />
-        <SolidColorBrush x:Key="SoftAccentBrush" Color="#EFE5DD" />
+        <SolidColorBrush x:Key="TextBrush" Color="#4A2633" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#9A7280" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#EFD3DC" />
+        <SolidColorBrush x:Key="SoftAccentBrush" Color="#F7E3EA" />
 
         <Style TargetType="Window">
             <Setter Property="Background" Value="{StaticResource WindowBrush}" />
@@ -70,11 +70,11 @@
         </Style>
 
         <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
-            <Setter Property="Background" Value="#E5DCD4" />
+            <Setter Property="Background" Value="#F0DCE3" />
             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#D9CCC1" />
+                    <Setter Property="Background" Value="#E4C3CE" />
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -129,10 +129,10 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="RowBackground" Value="White" />
-            <Setter Property="AlternatingRowBackground" Value="#FAF7F3" />
+            <Setter Property="AlternatingRowBackground" Value="#FBF0F4" />
             <Setter Property="GridLinesVisibility" Value="Horizontal" />
-            <Setter Property="HorizontalGridLinesBrush" Value="#E7DED7" />
-            <Setter Property="VerticalGridLinesBrush" Value="#E7DED7" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#EFD3DC" />
+            <Setter Property="VerticalGridLinesBrush" Value="#EFD3DC" />
             <Setter Property="CanUserResizeColumns" Value="True" />
             <Setter Property="SelectionMode" Value="Single" />
         </Style>
@@ -152,7 +152,7 @@
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#D8C2AD" />
+                    <Setter Property="Background" Value="#F0B9CB" />
                     <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
                 </Trigger>
             </Style.Triggers>
