@@ -64,7 +64,9 @@ public partial class SaleViewModel : ObservableObject
         _db = db;
         _productService = new ProductService(db);
         _saleService = new SaleService(db);
+        Cart.CollectionChanged += (_, _) => RecalculateTotal();
         ReloadProducts();
+        RecalculateTotal();
     }
 
     private void ReloadProducts()
