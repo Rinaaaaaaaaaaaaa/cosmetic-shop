@@ -54,7 +54,7 @@ public partial class SaleViewModel : ObservableObject
     private string _statusMessage = string.Empty;
 
     public ObservableCollection<Product> Products { get; } = new();
-    public ObservableCollection<CartLine> Cart { get; } = new();
+    public ObservableCollection<CartLine> Cart { get; } = CartStore.Lines;
 
     public event EventHandler? SaleCompleted;
     public event EventHandler? CloseRequested;
@@ -143,6 +143,7 @@ public partial class SaleViewModel : ObservableObject
         {
             var lines = Cart.Select(l => new SaleLineInput(l.Product.Id, l.Quantity)).ToList();
             var sale = _saleService.CreateSale(SaleDate, lines, Comment);
+            CartStore.Clear();
             StatusMessage = $"Продажа №{sale.Id} сохранена на сумму {sale.TotalAmount:0.##} ₽";
             SaleCompleted?.Invoke(this, EventArgs.Empty);
         }

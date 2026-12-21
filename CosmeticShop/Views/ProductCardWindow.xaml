@@ -73,7 +73,7 @@
                     <TextBox x:Name="QuantityBox" Text="1" Width="60" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Купить" MinWidth="110" Margin="0,0,10,0" Click="Buy_Click" />
+                    <Button Content="В корзину" MinWidth="110" Margin="0,0,10,0" Click="AddToCart_Click" />
                     <Button Content="Закрыть" MinWidth="110" Click="Close_Click"
                             Style="{StaticResource SecondaryButton}" />
                 </StackPanel>

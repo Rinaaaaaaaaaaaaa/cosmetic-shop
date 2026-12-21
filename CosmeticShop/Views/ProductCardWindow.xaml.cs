@@ -21,32 +21,27 @@ public partial class ProductCardWindow : Window
             .FirstOrDefault(w => w.IsActive) ?? Application.Current.MainWindow;
     }
 
-    private void Buy_Click(object sender, RoutedEventArgs e)
+    private void AddToCart_Click(object sender, RoutedEventArgs e)
     {
         if (!int.TryParse(QuantityBox.Text.Trim(), out var qty) || qty <= 0)
         {
-            MessageBox.Show("Введите количество (целое число больше 0)", "Покупка",
+            MessageBox.Show("Введите количество (целое число больше 0)", "Корзина",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        try
+        var inCart = CartStore.Lines.FirstOrDefault(l => l.Product.Id == _product.Id)?.Quantity ?? 0;
+        if (inCart + qty > _product.StockQuantity)
         {
-            using var db = DatabaseInitializer.CreateContext();
-            new SaleService(db).CreateSale(
-                DateTime.Today,
-                new[] { new SaleLineInput(_product.Id, qty) },
-                _buyer);
-            MessageBox.Show($"Куплено: {_product.Name} × {qty}", "Покупка оформлена",
-                MessageBoxButton.OK, MessageBoxImage.Information);
-            DialogResult = true;
-            Close();
+            MessageBox.Show($"Недостаточно товара на складе. Доступно: {_product.StockQuantity}",
+                "Корзина", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "Не удалось оформить покупку",
-                MessageBoxButton.OK, MessageBoxImage.Warning);
-        }
+
+        CartStore.Add(_product, qty);
+        MessageBox.Show($"«{_product.Name}» × {qty} добавлен в корзину", "Корзина",
+            MessageBoxButton.OK, MessageBoxImage.Information);
+        Close();
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();

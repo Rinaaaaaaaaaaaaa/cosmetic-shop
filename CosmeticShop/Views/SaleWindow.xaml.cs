@@ -9,11 +9,16 @@ public partial class SaleWindow : Window
     private readonly ShopDbContext _db;
     private readonly SaleViewModel _viewModel;
 
-    public SaleWindow()
+    public SaleWindow(string? buyerName = null)
     {
         InitializeComponent();
         _db = DatabaseInitializer.CreateContext();
         _viewModel = new SaleViewModel(_db);
+        if (!string.IsNullOrWhiteSpace(buyerName))
+        {
+            Title = "Корзина";
+            _viewModel.Comment = $"Покупатель: {buyerName}";
+        }
         DataContext = _viewModel;
         _viewModel.SaleCompleted += (_, _) =>
         {

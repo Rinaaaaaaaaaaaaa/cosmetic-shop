@@ -31,9 +31,7 @@ public partial class MainWindow : Window
             ImportButton.Visibility = Visibility.Collapsed;
             HistoryButton.Visibility = Visibility.Collapsed;
             ReportsButton.Visibility = Visibility.Collapsed;
-            SellButton.Content = "Купить";
-            SellButton.Command = null;
-            SellButton.Click += BuySelected_Click;
+            SellButton.Content = "Корзина";
         }
 
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
@@ -56,20 +54,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private void BuySelected_Click(object sender, RoutedEventArgs e)
-    {
-        if (_viewModel.SelectedProduct is null)
-        {
-            _viewModel.StatusMessage = "Выберите товар в списке";
-            return;
-        }
-        var window = new ProductCardWindow(_viewModel.SelectedProduct, _user.FullName) { Owner = this };
-        if (window.ShowDialog() == true)
-        {
-            _viewModel.RefreshCommand.Execute(null);
-        }
-    }
-
     private void OnProductEditorRequested(object? sender, Product? product)
     {
         var window = new ProductEditWindow(product);
@@ -81,7 +65,7 @@ public partial class MainWindow : Window
 
     private void OnSaleRequested(object? sender, EventArgs e)
     {
-        var window = new SaleWindow();
+        var window = new SaleWindow(_user.Role == UserRole.Client ? _user.FullName : null);
         if (window.ShowDialog() == true)
         {
             _viewModel.RefreshCommand.Execute(null);
